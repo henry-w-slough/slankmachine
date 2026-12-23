@@ -1,1 +1,2 @@
-import slankmachine.logging as logging
+import slankmachine.log as log
+from .matrix import Matrix

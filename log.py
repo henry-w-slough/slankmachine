@@ -26,6 +26,26 @@ class Log:
 
     LOG_FILENAME = "SM_LOG.log"
 
+
+    def new(self, message: str, severity: Severity = Severity.DEBUG, *args, **kwargs) -> None:
+
+        new_log = LogData(message, severity, self, datetime.datetime.now())
+
+        self._history.append(new_log)
+
+        match severity:
+            case Severity.DEBUG:
+                self._logger.debug(message, *args, **kwargs)
+            case Severity.INFO:
+                self._logger.info(message, *args, **kwargs)
+            case Severity.WARNING:
+                self._logger.warning(message, *args, **kwargs)
+            case Severity.ERROR:
+                self._logger.error(message, *args, **kwargs)
+            case Severity.CRITICAL:
+                self._logger.critical(message, *args, **kwargs)
+
+
     def __init__(self, name: str, max_severity: Severity = Severity.DEBUG, write_to_file: bool = False, max_history: int = 1000, file_directory: str | Path = "") -> None:
 
         if max_history < 1:
@@ -68,25 +88,6 @@ class Log:
         self._console_handler.setFormatter(self._format)
         if self._file_handler:
             self._file_handler.setFormatter(self._format)
-
-
-    def new(self, message: str, severity: Severity = Severity.DEBUG, *args, **kwargs) -> None:
-
-        new_log = LogData(message, severity, self, datetime.datetime.now())
-
-        self._history.append(new_log)
-
-        match severity:
-            case Severity.DEBUG:
-                self._logger.debug(message, *args, **kwargs)
-            case Severity.INFO:
-                self._logger.info(message, *args, **kwargs)
-            case Severity.WARNING:
-                self._logger.warning(message, *args, **kwargs)
-            case Severity.ERROR:
-                self._logger.error(message, *args, **kwargs)
-            case Severity.CRITICAL:
-                self._logger.critical(message, *args, **kwargs)
 
 
     @property
